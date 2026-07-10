@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rivaay Jain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #F2F8FD;
+    --sky: #DCEEFC;
+    --sky-deep: #B9DDF5;
+    --blue: #5B9BD5;
+    --blue-deep: #3E7CB1;
+    --sage: #AEC6A4;
+    --gold: #E7B65C;
+    --ink: #37485A;
+    --ink-soft: #74889B;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html,body{
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  body{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 36px 20px 48px;
+  }
+
+  /* ambient floating blobs */
+  .blob{
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.55;
+    z-index: 0;
+    animation: drift 14s ease-in-out infinite;
+  }
+  .blob1{ width:120px; height:120px; background: var(--sky-deep); top: 8%; left: 6%; animation-delay: 0s; }
+  .blob2{ width:70px; height:70px; background: var(--sage); top: 18%; right: 10%; animation-delay: 2s; }
+  .blob3{ width:44px; height:44px; background: var(--gold); bottom: 20%; left: 12%; animation-delay: 4s; opacity:0.5;}
+  .blob4{ width:90px; height:90px; background: var(--sky-deep); bottom: 10%; right: 8%; animation-delay: 1s; }
+  .blob5{ width:30px; height:30px; background: var(--blue); top: 45%; left: 3%; animation-delay: 3s; opacity:0.4;}
+
+  @keyframes drift{
+    0%, 100%{ transform: translateY(0) translateX(0) scale(1); }
+    50%{ transform: translateY(-22px) translateX(10px) scale(1.05); }
+  }
+
+  /* floating animal critters */
+  .critter{
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 14px rgba(55, 72, 90, 0.16));
+  }
+
+  .critter-elephant{
+    width: 92px;
+    top: 10%;
+    left: 4%;
+    animation: floatRotate 6s ease-in-out infinite;
+  }
+
+  .critter-lion{
+    width: 88px;
+    top: 12%;
+    right: 4%;
+    animation: floatRotate 7s ease-in-out infinite 0.6s;
+  }
+
+  .critter-panda{
+    width: 96px;
+    bottom: 6%;
+    left: 5%;
+    animation: floatRotate 6.5s ease-in-out infinite 1.2s;
+  }
+
+  @keyframes floatRotate{
+    0%, 100%{ transform: translateY(0) rotate(-3deg); }
+    50%{ transform: translateY(-16px) rotate(3deg); }
+  }
+
+  @media (max-width: 720px){
+    .critter{ width: 56px !important; }
+    .critter-elephant{ top: 3%; left: 2%; }
+    .critter-lion{ top: 3%; right: 2%; }
+    .critter-panda{ bottom: 3%; left: 2%; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .blob, .heart-float, .name-letter, .tag, .critter{ animation: none !important; }
+  }
+
+  .content{
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyebrow{
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--blue-deep);
+    margin-bottom: 18px;
+  }
+
+  .eyebrow::before{
+    content: "❀ ";
+  }
+
+  h1.name{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(52px, 12vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  h1.name .letter{
+    display: inline-block;
+    animation: bob 3.4s ease-in-out infinite;
+  }
+
+  @keyframes bob{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(-8px); }
+  }
+
+  .surname{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(24px, 5vw, 34px);
+    color: var(--blue-deep);
+    margin-top: 2px;
+    margin-bottom: 28px;
+  }
+
+  /* the stitched fabric tag — signature element */
+  .tag{
+    position: relative;
+    background: #FFFFFF;
+    border: 2px dashed var(--sky-deep);
+    border-radius: 18px;
+    padding: 26px 36px;
+    margin: 18px 0 30px;
+    box-shadow: 0 10px 26px rgba(91, 155, 213, 0.16);
+    animation: sway 5s ease-in-out infinite;
+    transform-origin: top center;
+  }
+
+  @keyframes sway{
+    0%, 100%{ transform: rotate(-0.6deg); }
+    50%{ transform: rotate(0.6deg); }
+  }
+
+  .tag::before{
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--cream), 0 0 0 4px var(--sky-deep);
+  }
+
+  .tag-label{
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .tag-date{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(26px, 6vw, 36px);
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  /* instagram — cute ribbon button */
+  .insta-wrap{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .insta-caption{
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .insta-btn{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(62, 124, 177, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .insta-btn:hover{
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 26px rgba(62, 124, 177, 0.45);
+  }
+
+  .insta-btn:focus-visible{
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .insta-btn svg{ width: 20px; height: 20px; flex-shrink: 0; }
+
+  .gallery{
+    width: 100%;
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gallery-eyebrow{ margin-bottom: 18px; }
+
+  .polaroids{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 14px;
+    max-width: 900px;
+  }
+
+  .polaroid{
+    background: #FFFFFF;
+    padding: 8px 8px 12px;
+    border-radius: 4px;
+    box-shadow: 0 10px 22px rgba(55, 72, 90, 0.14);
+    width: 140px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .polaroid:hover{
+    transform: translateY(-6px) rotate(0deg) !important;
+    box-shadow: 0 16px 30px rgba(55, 72, 90, 0.2);
+  }
+
+  .polaroid img{
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .polaroid figcaption{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .p1{ transform: rotate(-3deg); }
+  .p2{ transform: rotate(2.5deg); }
+  .p3{ transform: rotate(-1.5deg); }
+  .p4{ transform: rotate(3deg); }
+  .p5{ transform: rotate(-2deg); }
+
+  @media (max-width: 640px){
+    .polaroid{ width: 27vw; }
+    .polaroid img{ height: 30vw; }
+  }
+
+  footer{
+    margin-top: 28px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+  }
+
+  footer .sprout{ color: var(--blue-deep); }
+</style>
+</head>
+<body>
+
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="blob blob4"></div>
+  <div class="blob blob5"></div>
+
+  <!-- elephant -->
+  <svg class="critter critter-elephant" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="50" cy="58" rx="30" ry="24" fill="#AFC9DE"/>
+    <circle cx="24" cy="42" r="14" fill="#C7DBEB"/>
+    <circle cx="76" cy="42" r="14" fill="#C7DBEB"/>
+    <circle cx="24" cy="42" r="8" fill="#8FB2CE"/>
+    <circle cx="76" cy="42" r="8" fill="#8FB2CE"/>
+    <circle cx="50" cy="50" r="22" fill="#C7DBEB"/>
+    <path d="M40 62 Q34 78 44 82 Q50 84 46 74" fill="none" stroke="#C7DBEB" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="42" cy="46" r="3" fill="#37485A"/>
+    <circle cx="58" cy="46" r="3" fill="#37485A"/>
+    <ellipse cx="34" cy="80" rx="6" ry="8" fill="#8FB2CE"/>
+    <ellipse cx="66" cy="80" rx="6" ry="8" fill="#8FB2CE"/>
+  </svg>
+
+  <!-- lion -->
+  <svg class="critter critter-lion" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="34" fill="#E7B65C"/>
+    <circle cx="50" cy="50" r="21" fill="#F6D9A0"/>
+    <circle cx="34" cy="30" r="7" fill="#E7B65C"/>
+    <circle cx="66" cy="30" r="7" fill="#E7B65C"/>
+    <circle cx="34" cy="30" r="3.5" fill="#D99A45"/>
+    <circle cx="66" cy="30" r="3.5" fill="#D99A45"/>
+    <circle cx="42" cy="48" r="3" fill="#37485A"/>
+    <circle cx="58" cy="48" r="3" fill="#37485A"/>
+    <ellipse cx="50" cy="58" rx="4" ry="3" fill="#37485A"/>
+    <path d="M50 60 Q46 66 40 64" stroke="#37485A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M50 60 Q54 66 60 64" stroke="#37485A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <!-- panda -->
+  <svg class="critter critter-panda" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="52" r="30" fill="#FFFFFF" stroke="#E3EAF0" stroke-width="1"/>
+    <circle cx="26" cy="26" r="11" fill="#3A3A3A"/>
+    <circle cx="74" cy="26" r="11" fill="#3A3A3A"/>
+    <ellipse cx="36" cy="46" rx="9" ry="12" fill="#3A3A3A" transform="rotate(-18 36 46)"/>
+    <ellipse cx="64" cy="46" rx="9" ry="12" fill="#3A3A3A" transform="rotate(18 64 46)"/>
+    <circle cx="37" cy="48" r="3" fill="#fff"/>
+    <circle cx="63" cy="48" r="3" fill="#fff"/>
+    <ellipse cx="50" cy="62" rx="6" ry="4.5" fill="#3A3A3A"/>
+  </svg>
+
+  <main class="content">
+    <p class="eyebrow">a brand new little person</p>
+
+    <h1 class="name">
+      <span class="letter" style="animation-delay:0s">R</span><span class="letter" style="animation-delay:0.08s">i</span><span class="letter" style="animation-delay:0.16s">v</span><span class="letter" style="animation-delay:0.24s">a</span><span class="letter" style="animation-delay:0.32s">a</span><span class="letter" style="animation-delay:0.4s">y</span>
+    </h1>
+    <p class="surname">Jain</p>
+
+    <div class="tag">
+      <p class="tag-label">Arrived on</p>
+      <p class="tag-date">15 · 12 · 2025</p>
+    </div>
+
+    <div class="insta-wrap">
+      <p class="insta-caption">follow his story</p>
+      <a class="insta-btn" href="https://www.instagram.com/rivaayjain" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="20" height="20" rx="6" stroke="white" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="4.2" stroke="white" stroke-width="1.8"/>
+          <circle cx="17.4" cy="6.6" r="1.1" fill="white"/>
+        </svg>
+        <span>@rivaayjain</span>
+      </a>
+    </div>
+
+    <section class="gallery">
+      <p class="eyebrow gallery-eyebrow">little moments</p>
+      <div class="polaroids">
+        <figure class="polaroid p1">
+          <img src="photos/photo-family-swaddle.jpg" alt="Mum and dad kissing baby Rivaay, swaddled, at home">
+          <figcaption>fresh &amp; new</figcaption>
+        </figure>
+        <figure class="polaroid p2">
+          <img src="photos/photo-dad-lift.jpg" alt="Dad lifting Rivaay up in the air, both smiling">
+          <figcaption>up we go</figcaption>
+        </figure>
+        <figure class="polaroid p3">
+          <img src="photos/photo-rose-petals.jpg" alt="Rivaay in a red outfit surrounded by rose petals, family around him">
+          <figcaption>surrounded by love</figcaption>
+        </figure>
+        <figure class="polaroid p4">
+          <img src="photos/photo-parents-hold.jpg" alt="Mum and dad holding Rivaay in a beanie, smiling down at him">
+          <figcaption>mum &amp; dad's world</figcaption>
+        </figure>
+        <figure class="polaroid p5">
+          <img src="photos/photo-auntie-smile.jpg" alt="Rivaay looking up at a family member holding him, smiling">
+          <figcaption>everyone's favourite</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      <span class="sprout">✿</span> made with love for baby Rivaay <span class="sprout">✿</span>
+    </footer>
+  </main>
+
+</body>
+</html>
